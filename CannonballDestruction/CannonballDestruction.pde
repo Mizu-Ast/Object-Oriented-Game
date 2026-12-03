@@ -2,4 +2,30 @@ ArrayList<Cloud> clouds;
 
 void setup() {
   size(800, 500);
+  
+  //making an arraylist for the clouds
+  clouds = new ArrayList<Cloud>();
+  
+  //putting clouds in different starting positions
+  clouds.add(new Cloud(100, 90));
+  clouds.add(new Cloud(350, 140));
+  clouds.add(new Cloud(600, 75));
+  clouds.add(new Cloud(750, 170));
+}
+
+void draw() {
+  background(129, 237, 255);
+}
+
+void drawLandscape() {
+  //drawing hills
+  noStroke();
+  fill(100, 180, 110);
+  ellipse(150, 470, 400, 180);
+  ellipse(500, 470, 500, 200);
+  ellipse(850, 470, 400, 180);
+  
+  //drawing the ground
+  fill(75, 145, 75);
+  rect(0, 420, width, 80);
 }

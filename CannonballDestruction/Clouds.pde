@@ -16,6 +16,7 @@ class Cloud {
     velocity.add(acceleration);
     position.add(velocity);
     
+    //move the clouds back when it reaches off screen
     if (position.x > width + 60) {
       position.x = -60;
       velocity.x = 0.5;
