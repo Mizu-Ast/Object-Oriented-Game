@@ -15,6 +15,15 @@ void setup() {
 
 void draw() {
   background(129, 237, 255);
+  
+  //draw landscape
+  drawLandscape();
+  
+  //update and display all clouds
+  for (int i = 0; i < clouds.size(); i++) {
+    clouds.get(i).update();
+    clouds.get(i).display();
+  }
 }
 
 void drawLandscape() {
