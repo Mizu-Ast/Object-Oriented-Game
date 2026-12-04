@@ -1,6 +1,8 @@
 Cannon cannon;
 StrengthMeter strengthMeter;
 ArrayList<Cloud> clouds;
+ArrayList<House> houses;
+ArrayList<Cannonball> cannonballs;
 
 void setup() {
   size(800, 500);
@@ -17,6 +19,15 @@ void setup() {
   //making the cannon and strength meter
   cannon = new Cannon(110, 410);
   strengthMeter = new StrengthMeter(35, 150);
+  
+  //making the houses and cannonball
+  houses = new ArrayList<House>();
+  cannonballs = new ArrayList<Cannonball>();
+  
+  houses.add(new House(350, 390, 70));
+  houses.add(new House(520, 390, 70));
+  houses.add(new House(690, 390, 70));
+  
 }
 
 void draw() {
@@ -39,6 +50,41 @@ void draw() {
   strengthMeter.update();
   strengthMeter.display();
   
+  //update and display of the houses
+  for (int i = 0; i < houses.size(); i++) {
+    houses.get(i).update();
+    houses.get(i).display();
+  }
+  
+  //update and check every cannonball
+  for (int i = cannonballs.size() - 1; i >= 0; i--) {
+    Cannonball ball = cannonballs.get(i);
+    
+    ball.update();
+    
+    boolean hitHouse = false;
+    
+    //checking the cannonball against the houses
+    for (int j = 0; j < houses.size(); j++) {
+      House house = houses.get(j);
+      
+      //destroys the house after the collision
+      if (ball.checkCollision(house)) {
+        house.destroy();
+        hitHouse = true;
+        break;
+      }
+    }
+ 
+  //deletes the cannonballs that hit a house or leaves the canvas
+  if (hitHouse || ball.position.x < -50 || ball.position.x > width + 50 || ball.position.y < -50 || ball.position.y > height + 50) {
+    cannonballs.remove(i);
+    
+    //displays the cannonball if its active
+    } else {
+      ball.display();
+    }
+  }
 }
 
 void drawLandscape() {
@@ -59,4 +105,36 @@ void keyPressed() {
   if (key == ' ') {
     strengthMeter.toggleLock();
   }
+  
+  //shoots teh cannonball when ENTER is press and the meter is locked
+  if (keyCode == ENTER || keyCode == RETURN) {
+    if (strengthMeter.locked) {
+      shootCannonball();
+      
+      //unlocks the meter for the next cannonball shot
+      strengthMeter.toggleLock();
+    }
+  }
+}
+
+void shootCannonball() {
+  
+  //cannonbal stating position
+  float startX = cannon.position.x + 40;
+  float startY = cannon.position.y;
+  
+  //calculating the shooting strength
+  float strength = map(strengthMeter.indicatorY, strengthMeter.position.y, strengthMeter.position.y + strengthMeter.meterHeight, 14, 5);
+  
+  //puts a direction based on the aim angle
+  PVector startingVelocity = PVector.fromAngle(cannon.aimAngle);
+  
+  //adds the shooting strength
+  startingVelocity.mult(strength);
+  
+  //makes a new cannonball
+  Cannonball ball = new Cannonball(startX, startY, startingVelocity);
+  
+  //adding the new cannonball to the arraylist
+  cannonballs.add(ball);
 }
