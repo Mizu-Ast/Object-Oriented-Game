@@ -25,11 +25,15 @@ class StrengthMeter {
   //updating the strength meter
   void update() {
     if(!locked) {
+      //move indicator vertically
       indicatorY = indicatorY + (direction * 2);
+      
+      //indicator move back when it reaches top
       if (indicatorY <= position.y) {
         direction = 1;
       }
       
+      //indicator move up when it reaches bottom
       if (indicatorY >= position.y + meterHeight) {
         direction = -1;
       }
@@ -43,10 +47,12 @@ class StrengthMeter {
   
   //drawing the strength meter
   void display() {
-    //meter background
+    rectMode(CORNER);
     noStroke();
+    
+    //meter background
     fill(60);
-    rect(position.x, position.y, 22, meterHeight);
+    rect(position.x, position.y, 30, meterHeight);
     
     //strength meter
     fill(255, 200, 50);

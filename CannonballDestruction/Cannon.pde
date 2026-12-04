@@ -18,7 +18,7 @@ class Cannon {
   void update() {
     //mouse moves the cannons aim
     float mousePosition = constrain(mouseY, 0, height);
-    aimAngle = map(mousePosition, 0, height, radians(-15), radians(-70));
+    aimAngle = map(mousePosition, 0, height, radians(-70), radians(-15));
   }
   
   //drawing the cannon with rotation, push and pop matrix
