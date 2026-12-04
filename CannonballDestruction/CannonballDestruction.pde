@@ -1,3 +1,5 @@
+Cannon cannon;
+StrengthMeter strengthMeter;
 ArrayList<Cloud> clouds;
 
 void setup() {
@@ -11,6 +13,10 @@ void setup() {
   clouds.add(new Cloud(350, 140));
   clouds.add(new Cloud(600, 75));
   clouds.add(new Cloud(750, 170));
+  
+  //making the cannon and strength meter
+  cannon = new Cannon(110, 410);
+  strengthMeter = new StrengthMeter(35, 150);
 }
 
 void draw() {
@@ -24,6 +30,15 @@ void draw() {
     clouds.get(i).update();
     clouds.get(i).display();
   }
+  
+  //update and display cannon
+  cannon.update();
+  cannon.display();
+  
+  //update and display strength meter
+  strengthMeter.update();
+  strengthMeter.display();
+  
 }
 
 void drawLandscape() {
@@ -37,4 +52,11 @@ void drawLandscape() {
   //drawing the ground
   fill(75, 145, 75);
   rect(0, 420, width, 80);
+}
+
+//space lcoks onto the strength meter
+void keyPressed() {
+  if (key == ' ') {
+    strengthMeter.toggleLock();
+  }
 }
