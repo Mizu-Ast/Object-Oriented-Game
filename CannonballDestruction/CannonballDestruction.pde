@@ -8,8 +8,11 @@ ArrayList<Cannonball> cannonballs;
 int gameStartTime;
 int timeLimit = 60;
 int secondsRemaining;
+int destroyedHouses;
 
-int destroyedHouses;                                                                                                                                                                
+//win/loss
+boolean gameOver = false;
+boolean playerWin = false;
 
 void setup() {
   size(800, 500);
@@ -53,16 +56,22 @@ void draw() {
   }
   
   //update and display cannon
+  if (!gameOver) {
   cannon.update();
+  }
   cannon.display();
   
   //update and display strength meter
+  if (!gameOver) {
   strengthMeter.update();
+  }
   strengthMeter.display();
   
   //update and display of the houses
   for (int i = 0; i < houses.size(); i++) {
+    if (!gameOver) {
     houses.get(i).update();
+    }
     houses.get(i).display();
   }
   
@@ -70,7 +79,9 @@ void draw() {
   for (int i = cannonballs.size() - 1; i >= 0; i--) {
     Cannonball ball = cannonballs.get(i);
     
+    if (!gameOver) {
     ball.update();
+    }
     
     boolean hitHouse = false;
     
@@ -95,9 +106,12 @@ void draw() {
       ball.display();
     }
   }
-  
+  if (!gameOver) {
   updateGameTimer();
+  }
+  
   displayTEXT();
+  displayGameOver();
 }
 
 void drawLandscape() {
@@ -164,12 +178,39 @@ void updateGameTimer() {
       destroyedHouses++;
     }
   }
+  
+  //checking to see if the houses were all destroyed
+  if (destroyedHouses == houses.size()) {
+    gameOver = true;
+    playerWin = true;
+  }
+  
+  //also checking for the timer to reach 0
+  else if (secondsRemaining <= 0) {
+    gameOver = true;
+    playerWin = false;
+  }
 }
 
+// timer and house counter
 void displayTEXT() {
   fill(0);
   textSize(18);
   textAlign(LEFT, TOP);
   
   text("Time: " + secondsRemaining + " | Houses: " + destroyedHouses + "/3", 20, 20);
+}
+
+// show the gameover message when game finishes
+void displayGameOver() {
+  if (gameOver) {
+    fill(0, 180);
+    rectMode(CORNER);
+    rect(0, 0, width, height);
+    
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(36);
+    text((playerWin ? "YOU WIN!" : "TIME'S UP! YOU LOSE!") + "\nPress R to restart", width / 2, height / 2);
+  }
 }
