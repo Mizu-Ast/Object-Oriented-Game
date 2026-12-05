@@ -16,31 +16,7 @@ boolean playerWin = false;
 
 void setup() {
   size(800, 500);
-  
-  //making an arraylist for the clouds
-  clouds = new ArrayList<Cloud>();
-  
-  //putting clouds in different starting positions
-  clouds.add(new Cloud(100, 90));
-  clouds.add(new Cloud(350, 140));
-  clouds.add(new Cloud(600, 75));
-  clouds.add(new Cloud(750, 170));
-  
-  //making the cannon and strength meter
-  cannon = new Cannon(110, 410);
-  strengthMeter = new StrengthMeter(35, 150);
-  
-  //making the houses and cannonball
-  houses = new ArrayList<House>();
-  cannonballs = new ArrayList<Cannonball>();
-  
-  houses.add(new House(350, 390, 70));
-  houses.add(new House(520, 390, 70));
-  houses.add(new House(690, 390, 70));
-  
-  gameStartTime = millis();
-  secondsRemaining = timeLimit;
-  destroyedHouses = 0; 
+  gameReset();
 }
 
 void draw() {
@@ -129,6 +105,16 @@ void drawLandscape() {
 
 //space lcoks onto the strength meter
 void keyPressed() {
+  //key to reset the game either from winning or lossing
+  if (gameOver) {
+    if (key == 'r' || key == 'R') {
+      gameReset();
+    }
+    
+    return;
+  }
+  
+  
   if (key == ' ') {
     strengthMeter.toggleLock();
   }
@@ -213,4 +199,38 @@ void displayGameOver() {
     textSize(36);
     text((playerWin ? "YOU WIN!" : "TIME'S UP! YOU LOSE!") + "\nPress R to restart", width / 2, height / 2);
   }
+}
+
+//restarting the game assets and creating them again
+void gameReset() {
+  
+  //this all used to be in setup but now moved in here
+  //making an arraylist for the clouds
+  clouds = new ArrayList<Cloud>();
+  
+  //putting clouds in different starting positions
+  clouds.add(new Cloud(100, 90));
+  clouds.add(new Cloud(350, 140));
+  clouds.add(new Cloud(600, 75));
+  clouds.add(new Cloud(750, 170));
+  
+  //making the cannon and strength meter
+  cannon = new Cannon(110, 410);
+  strengthMeter = new StrengthMeter(35, 150);
+  
+  //making the houses and cannonball
+  houses = new ArrayList<House>();
+  cannonballs = new ArrayList<Cannonball>();
+  
+  houses.add(new House(350, 390, 70));
+  houses.add(new House(520, 390, 70));
+  houses.add(new House(690, 390, 70));
+  
+  gameStartTime = millis();
+  secondsRemaining = timeLimit;
+  destroyedHouses = 0; 
+  
+  gameOver = false;
+  playerWin = false;
+  
 }
