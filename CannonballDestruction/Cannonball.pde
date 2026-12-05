@@ -12,7 +12,7 @@ class Cannonball {
     position = new PVector(x, y);
     previousPosition = position.copy();
     velocity = startingVelocity.copy();
-    acceleration = new PVector(0, 0.015);
+    acceleration = new PVector(0, 0.2);
     radius = 10;
   }
   
