@@ -4,6 +4,13 @@ ArrayList<Cloud> clouds;
 ArrayList<House> houses;
 ArrayList<Cannonball> cannonballs;
 
+//timer and progress for game
+int gameStartTime;
+int timeLimit = 60;
+int secondsRemaining;
+
+int destroyedHouses;                                                                                                                                                                
+
 void setup() {
   size(800, 500);
   
@@ -28,6 +35,9 @@ void setup() {
   houses.add(new House(520, 390, 70));
   houses.add(new House(690, 390, 70));
   
+  gameStartTime = millis();
+  secondsRemaining = timeLimit;
+  destroyedHouses = 0; 
 }
 
 void draw() {
@@ -85,6 +95,9 @@ void draw() {
       ball.display();
     }
   }
+  
+  updateGameTimer();
+  displayTEXT();
 }
 
 void drawLandscape() {
@@ -137,4 +150,26 @@ void shootCannonball() {
   
   //adding the new cannonball to the arraylist
   cannonballs.add(ball);
+}
+
+//updates the timer and counts the houses destroyed
+void updateGameTimer() {
+  int elapsedTime = (millis() - gameStartTime) / 1000;
+  secondsRemaining = max(0, timeLimit - elapsedTime);
+  
+  destroyedHouses = 0;
+  
+  for (int i = 0; i < houses.size(); i++) {
+    if (houses.get(i).destroyed) {
+      destroyedHouses++;
+    }
+  }
+}
+
+void displayTEXT() {
+  fill(0);
+  textSize(18);
+  textAlign(LEFT, TOP);
+  
+  text("Time: " + secondsRemaining + " | Houses: " + destroyedHouses + "/3", 20, 20);
 }
